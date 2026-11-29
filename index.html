@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>祷告小助手</title>
+<title data-i18n="title">祷告小助手</title>
 <meta name="description" content="写下代祷的事，安静等候片刻，生成一篇祷告词，并带领你一起祷告。内容只保存在你的浏览器，不会上传。">
 <style>
   :root{
@@ -79,6 +79,7 @@
   .hist-item .del{float:right; border:none; background:none; color:var(--muted); font-size:14px; cursor:pointer; padding:2px 0 2px 12px; letter-spacing:1px;}
   .hist-empty{color:var(--muted); font-size:16px; margin-top:8px;}
   .linklike{color:var(--muted); text-decoration:underline; text-underline-offset:4px; cursor:pointer; background:none; border:none; font-size:14px; font-family:inherit; padding:0; letter-spacing:2px;}
+  .lang-toggle{position:fixed; top:16px; right:16px; z-index:10; border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 14px; font-size:14px; cursor:pointer; font-family:inherit; color:var(--muted); letter-spacing:1px;}
   footer{text-align:center; color:var(--faint); font-size:14px; margin-top:64px; line-height:2.2; letter-spacing:2px;}
   footer a{color:var(--muted); text-decoration:none;}
   .res-item{font-size:16px; margin:0 0 14px;}
@@ -87,81 +88,82 @@
 </head>
 <body>
 <div class="wrap">
+  <button type="button" id="lang-toggle" class="lang-toggle" aria-label="切换语言 / Switch language">中文 / EN</button>
   <header>
     <div class="mark">✝</div>
-    <h1>祷告小助手</h1>
-    <p>写下心里的话，安静等候，让主带领你祷告</p>
+    <h1 data-i18n="title">祷告小助手</h1>
+    <p data-i18n="tagline">写下心里的话，安静等候，让主带领你祷告</p>
   </header>
 
   <!-- 第一步：写下代祷的事 -->
   <section id="step-form">
-    <h2>写下代祷的事</h2>
-    <p class="hint">把你想说的话、需要祷告的事写下来。</p>
-    <label>代祷类别</label>
+    <h2 data-i18n="formTitle">写下代祷的事</h2>
+    <p class="hint" data-i18n="formHint">把你想说的话、需要祷告的事写下来。</p>
+    <label data-i18n="catLabel">代祷类别</label>
     <div class="chips" id="chips" role="group" aria-label="代祷类别"></div>
-    <label for="words">想说的话 / 需要祷告的事</label>
-    <textarea id="words" placeholder="例如：妈妈最近身体不太好，求主保守她……&#10;例如：谢谢主，这个月工作很顺利，孩子也很听话……"></textarea>
-    <label for="name">你的名字 <span>（可不填）</span></label>
-    <input type="text" id="name" placeholder="例如：小杰" maxlength="20" autocomplete="off">
-    <button class="btn btn-primary" id="btn-start">开始等候，预备祷告</button>
-    <p class="privacy">内容只保存在你的浏览器，不会上传，也不会发给任何人。</p>
+    <label for="words" data-i18n="wordsLabel">想说的话 / 需要祷告的事</label>
+    <textarea id="words" data-i18n-ph="wordsPh" placeholder="例如：妈妈最近身体不太好，求主保守她……&#10;例如：谢谢主，这个月工作很顺利，孩子也很听话……"></textarea>
+    <label for="name"><span data-i18n="nameLabel">你的名字</span> <span data-i18n="optional">（可不填）</span></label>
+    <input type="text" id="name" data-i18n-ph="namePh" placeholder="例如：小杰" maxlength="20" autocomplete="off">
+    <button class="btn btn-primary" id="btn-start" data-i18n="start">开始等候，预备祷告</button>
+    <p class="privacy" data-i18n="privacy">内容只保存在你的浏览器，不会上传，也不会发给任何人。</p>
   </section>
 
   <!-- 第二步：等候 -->
   <section class="hidden" id="step-wait">
     <div class="wait">
       <div class="count" id="count">60</div>
-      <div class="count-label">安静片刻，等候主</div>
+      <div class="count-label" data-i18n="waitLabel">安静片刻，等候主</div>
       <div class="bar"><i id="barfill"></i></div>
       <p class="wait-verse" id="wait-verse"></p>
       <p class="wait-ref" id="wait-ref"></p>
-      <button class="skip" id="btn-skip">跳过等候，直接生成祷告词</button>
+      <button class="skip" id="btn-skip" data-i18n="skip">跳过等候，直接生成祷告词</button>
     </div>
   </section>
 
   <!-- 第三步：祷告词 -->
   <section class="hidden" id="step-prayer">
-    <h2>你的祷告词</h2>
-    <p class="hint">慢慢读，也可以点下面，让它一句一句带领你祷告。</p>
+    <h2 data-i18n="prayerTitle">你的祷告词</h2>
+    <p class="hint" data-i18n="prayerHint">慢慢读，也可以点下面，让它一句一句带领你祷告。</p>
     <div class="prayer" id="prayer"></div>
     <div class="speak-status" id="speak-status"></div>
-    <button class="btn btn-wine" id="btn-speak">带领我祷告</button>
+    <button class="btn btn-wine" id="btn-speak" data-i18n="speak">带领我祷告</button>
     <div class="btn-row hidden" id="speak-controls">
-      <button class="btn btn-ghost" id="btn-pause">暂停</button>
-      <button class="btn btn-ghost" id="btn-stop">停止</button>
+      <button class="btn btn-ghost" id="btn-pause" data-i18n="pause">暂停</button>
+      <button class="btn btn-ghost" id="btn-stop" data-i18n="stop">停止</button>
     </div>
     <div class="speed">
-      语速：
-      <button id="speed-slow" aria-pressed="false">慢速</button>
-      <button id="speed-normal" aria-pressed="true">正常</button>
+      <span data-i18n="speed">语速：</span>
+      <button id="speed-slow" aria-pressed="false" data-i18n="slow">慢速</button>
+      <button id="speed-normal" aria-pressed="true" data-i18n="normal">正常</button>
     </div>
     <div class="btn-row">
-      <button class="btn btn-ghost" id="btn-copy">复制祷告词</button>
-      <button class="btn btn-gold" id="btn-again">再写一个</button>
+      <button class="btn btn-ghost" id="btn-copy" data-i18n="copy">复制祷告词</button>
+      <button class="btn btn-gold" id="btn-again" data-i18n="again">再写一个</button>
     </div>
   </section>
 
   <!-- 我的祷告记录 -->
   <section id="history-card">
-    <h2>我的祷告记录</h2>
-    <p class="hint">只保存在这台设备上，随时可以查看或删除。</p>
+    <h2 data-i18n="histTitle">我的祷告记录</h2>
+    <p class="hint" data-i18n="histHint">只保存在这台设备上，随时可以查看或删除。</p>
     <div id="history-list"></div>
     <p style="text-align:right; margin:20px 0 0;">
-      <button class="linklike" id="btn-clear-history">清空全部记录</button>
+      <button class="linklike" id="btn-clear-history" data-i18n="clear">清空全部记录</button>
     </p>
   </section>
 
   <!-- 读经与主日学资料 -->
   <section id="resources">
-    <h2>读经与主日学</h2>
-    <p class="hint">愿这些材料陪你和孩子们在主里成长。</p>
-    <p class="res-item"><a href="https://zjie1.gumroad.com/l/fqwboi">30天读经计划（进阶完整版）</a> · 45 页 · $10</p>
-    <p class="res-item"><a href="https://zjie1.gumroad.com/l/fvlkrz">圣诞节儿童主日学：耶稣降生 4 课包</a> · 39 页 · $12</p>
+    <h2 data-i18n="resTitle">读经与主日学</h2>
+    <p class="hint" data-i18n="resHint">愿这些材料陪你和孩子们在主里成长。</p>
+    <p class="res-item"><a href="https://zjie1.gumroad.com/l/fqwboi" data-i18n="prod1">30天读经计划（进阶完整版）</a><span data-i18n="prod1meta"> · 45 页 · $10</span></p>
+    <p class="res-item"><a href="https://zjie1.gumroad.com/l/fvlkrz" data-i18n="prod2">圣诞节儿童主日学：耶稣降生 4 课包</a><span data-i18n="prod2meta"> · 39 页 · $12</span></p>
   </section>
 
   <footer>
-    愿主垂听你的祷告 · <a href="https://liubc.org">长岛联合圣经教会 liubc.org</a><br>
-    <span>经文引自和合本圣经</span>
+    <span data-i18n="foot1">愿主垂听你的祷告</span> · <a href="https://liubc.org" data-i18n="church">长岛联合圣经教会 liubc.org</a><br>
+    <span data-i18n="foot2">经文引自和合本圣经</span>
   </footer>
 </div>
 
@@ -260,10 +262,142 @@ function buildPrayer(category, userText, name){
   return {parts:parts, plain:plain, verse:verse};
 }
 
+
+/* ============ 界面语言（只翻译界面，经文与祷告词保持和合本中文） ============ */
+var CAT_EN = {"感恩":"Thanksgiving","家人":"Family","健康":"Health","工作":"Work","学业":"Study","教会":"Church","其他":"Other"};
+var I18N = {
+  zh: {
+    title:"祷告小助手",
+    desc:"写下代祷的事，安静等候片刻，生成一篇祷告词，并带领你一起祷告。内容只保存在你的浏览器，不会上传。",
+    tagline:"写下心里的话，安静等候，让主带领你祷告",
+    formTitle:"写下代祷的事",
+    formHint:"把你想说的话、需要祷告的事写下来。",
+    catLabel:"代祷类别",
+    wordsLabel:"想说的话 / 需要祷告的事",
+    wordsPh:"例如：妈妈最近身体不太好，求主保守她……\n例如：谢谢主，这个月工作很顺利，孩子也很听话……",
+    nameLabel:"你的名字",
+    optional:"（可不填）",
+    namePh:"例如：小杰",
+    start:"开始等候，预备祷告",
+    privacy:"内容只保存在你的浏览器，不会上传，也不会发给任何人。",
+    emptyWords:"请先写下想说的话，再开始等候……",
+    waitLabel:"安静片刻，等候主",
+    skip:"跳过等候，直接生成祷告词",
+    prayerTitle:"你的祷告词",
+    prayerHint:"慢慢读，也可以点下面，让它一句一句带领你祷告。",
+    speak:"带领我祷告",
+    pause:"暂停",
+    resume:"继续",
+    stop:"停止",
+    speed:"语速：",
+    slow:"慢速",
+    normal:"正常",
+    copy:"复制祷告词",
+    copied:"已复制",
+    again:"再写一个",
+    noSpeech:"这个浏览器不支持朗读，请用 Chrome、Edge 或 Safari 打开。",
+    speaking:"正在带领祷告…（第 {i} / {n} 句）",
+    resuming:"继续带领祷告…",
+    pausedMsg:"已暂停，慢慢来，不着急。",
+    amenMsg:"阿们。愿主垂听你的祷告。",
+    histTitle:"我的祷告记录",
+    histHint:"只保存在这台设备上，随时可以查看或删除。",
+    histEmpty:"还没有记录。写下第一篇祷告，它会出现在这里。",
+    del:"删除",
+    delTitle:"删除这条记录",
+    clear:"清空全部记录",
+    confirmClear:"确定要清空全部祷告记录吗？",
+    resTitle:"读经与主日学",
+    resHint:"愿这些材料陪你和孩子们在主里成长。",
+    prod1:"30天读经计划（进阶完整版）",
+    prod1meta:" · 45 页 · $10",
+    prod2:"圣诞节儿童主日学：耶稣降生 4 课包",
+    prod2meta:" · 39 页 · $12",
+    foot1:"愿主垂听你的祷告",
+    church:"长岛联合圣经教会 liubc.org",
+    foot2:"经文引自和合本圣经"
+  },
+  en: {
+    title:"Prayer Helper",
+    desc:"Write down what you would like to pray about, wait quietly for a moment, and receive a prayer to pray together. Everything stays in your browser and is never uploaded.",
+    tagline:"Write down what is on your heart, wait quietly, and let the Lord lead you in prayer",
+    formTitle:"Write Down What to Pray About",
+    formHint:"Write down what is on your mind and what needs prayer.",
+    catLabel:"Prayer Category",
+    wordsLabel:"What You Would Like to Say / What Needs Prayer",
+    wordsPh:"e.g. Mom has not been feeling well lately. Please watch over her…\ne.g. Thank you, Lord, work went well this month and the kids have been good…",
+    nameLabel:"Your Name",
+    optional:"(optional)",
+    namePh:"e.g. John",
+    start:"Begin Waiting & Prepare to Pray",
+    privacy:"Everything stays in your browser. Nothing is uploaded or shared with anyone.",
+    emptyWords:"Please write down what you would like to say first, then begin waiting…",
+    waitLabel:"Wait quietly for a moment",
+    skip:"Skip the wait and generate the prayer",
+    prayerTitle:"Your Prayer",
+    prayerHint:"Read it slowly, or tap below and let it lead you sentence by sentence.",
+    speak:"Lead Me in Prayer",
+    pause:"Pause",
+    resume:"Resume",
+    stop:"Stop",
+    speed:"Speed:",
+    slow:"Slow",
+    normal:"Normal",
+    copy:"Copy Prayer",
+    copied:"Copied",
+    again:"Write Another",
+    noSpeech:"This browser does not support read-aloud. Please open this page in Chrome, Edge, or Safari.",
+    speaking:"Leading prayer… (sentence {i} of {n})",
+    resuming:"Continuing to lead in prayer…",
+    pausedMsg:"Paused. Take your time, no rush.",
+    amenMsg:"Amen. May the Lord hear your prayer.",
+    histTitle:"My Prayer Records",
+    histHint:"Saved only on this device. View or delete anytime.",
+    histEmpty:"No records yet. Write your first prayer and it will appear here.",
+    del:"Delete",
+    delTitle:"Delete this record",
+    clear:"Clear All Records",
+    confirmClear:"Are you sure you want to clear all prayer records?",
+    resTitle:"Bible Reading & Sunday School",
+    resHint:"May these materials help you and your children grow in the Lord.",
+    prod1:"30-Day Bible Reading Plan (Advanced Edition)",
+    prod1meta:" · 45 pages · $10",
+    prod2:"Christmas Children's Sunday School: The Birth of Christ, 4-Lesson Pack",
+    prod2meta:" · 39 pages · $12",
+    foot1:"May the Lord hear your prayer",
+    church:"Long Island Union Bible Church · liubc.org",
+    foot2:"Scripture from the Chinese Union Version"
+  }
+};
+
 /* ============ 界面逻辑（仅在浏览器里运行） ============ */
 if (typeof document !== "undefined") {
 (function(){
   var $ = function(id){ return document.getElementById(id); };
+  var LANG_KEY = "prayerRoomLang";
+  var lang = "zh";
+  try { lang = localStorage.getItem(LANG_KEY) || "zh"; } catch(e){}
+  if(lang !== "zh" && lang !== "en") lang = "zh";
+  function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.zh[k] || k; }
+  function catLabel(c){ return lang === "en" ? (CAT_EN[c] || c) : c; }
+  function applyLang(){
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.title = t("title");
+    var md = document.querySelector('meta[name="description"]');
+    if(md) md.setAttribute("content", t("desc"));
+    document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
+    chipsEl.querySelectorAll(".chip").forEach(function(b, i){ b.textContent = catLabel(CATEGORIES[i]); });
+    if(speaking){
+      $("btn-pause").textContent = paused ? t("resume") : t("pause");
+      $("speak-status").textContent = paused ? t("pausedMsg")
+        : (speakIdx >= 0 && current ? t("speaking").replace("{i}", String(speakIdx + 1)).replace("{n}", String(current.parts.length)) : "");
+    } else {
+      $("btn-pause").textContent = t("pause");
+    }
+    renderHistory();
+    try { localStorage.setItem(LANG_KEY, lang); } catch(e){}
+  }
   var category = "其他";
   var current = null;         // {parts, plain}
   var speakIdx = -1, speaking = false, paused = false, rate = 1.0;
@@ -273,7 +407,7 @@ if (typeof document !== "undefined") {
   var chipsEl = $("chips");
   CATEGORIES.forEach(function(c){
     var b = document.createElement("button");
-    b.type = "button"; b.className = "chip"; b.textContent = c;
+    b.type = "button"; b.className = "chip"; b.textContent = catLabel(c);
     b.setAttribute("aria-pressed", c === category ? "true" : "false");
     b.addEventListener("click", function(){
       category = c;
@@ -296,7 +430,7 @@ if (typeof document !== "undefined") {
     var text = $("words").value.trim();
     if(!text){
       $("words").focus();
-      $("words").placeholder = "请先写下想说的话，再开始等候……";
+      $("words").placeholder = t("emptyWords");
       return;
     }
     stopSpeaking();
@@ -379,12 +513,12 @@ if (typeof document !== "undefined") {
   function speakFrom(i){
     if(!current) return;
     if(!("speechSynthesis" in window)){
-      $("speak-status").textContent = "这个浏览器不支持朗读，请用 Chrome、Edge 或 Safari 打开。";
+      $("speak-status").textContent = t("noSpeech");
       return;
     }
     if(i >= current.parts.length){ stopSpeaking(true); return; }
     speakIdx = i; speaking = true; paused = false;
-    $("btn-pause").textContent = "暂停";
+    $("btn-pause").textContent = t("pause");
     highlight(i);
     var u = new SpeechSynthesisUtterance(current.parts[i].speak);
     u.lang = "zh-CN";
@@ -396,7 +530,7 @@ if (typeof document !== "undefined") {
     };
     u.onerror = function(){ if(speaking && !paused) setTimeout(function(){ speakFrom(i + 1); }, 300); };
     window.speechSynthesis.speak(u);
-    $("speak-status").textContent = "正在带领祷告…（第 " + (i + 1) + " / " + current.parts.length + " 句）";
+    $("speak-status").textContent = t("speaking").replace("{i}", String(i + 1)).replace("{n}", String(current.parts.length));
   }
   function stopSpeaking(done){
     speaking = false; paused = false; speakIdx = -1;
@@ -404,7 +538,7 @@ if (typeof document !== "undefined") {
     document.querySelectorAll("#prayer .psent").forEach(function(el){ el.classList.remove("speaking"); });
     $("speak-controls").classList.add("hidden");
     $("btn-speak").classList.remove("hidden");
-    $("speak-status").textContent = done ? "阿们。愿主垂听你的祷告。" : "";
+    $("speak-status").textContent = done ? t("amenMsg") : "";
   }
   $("btn-speak").addEventListener("click", function(){
     if(!current) return;
@@ -417,13 +551,13 @@ if (typeof document !== "undefined") {
     if(paused){
       paused = false;
       window.speechSynthesis.resume();
-      $("btn-pause").textContent = "暂停";
-      $("speak-status").textContent = "继续带领祷告…";
+      $("btn-pause").textContent = t("pause");
+      $("speak-status").textContent = t("resuming");
     } else {
       paused = true;
       window.speechSynthesis.pause();
-      $("btn-pause").textContent = "继续";
-      $("speak-status").textContent = "已暂停，慢慢来，不着急。";
+      $("btn-pause").textContent = t("resume");
+      $("speak-status").textContent = t("pausedMsg");
     }
   });
   $("btn-stop").addEventListener("click", function(){ stopSpeaking(false); });
@@ -444,7 +578,7 @@ if (typeof document !== "undefined") {
   /* 复制 / 再写一个 */
   $("btn-copy").addEventListener("click", function(){
     if(!current) return;
-    var done = function(){ $("btn-copy").textContent = "已复制"; setTimeout(function(){ $("btn-copy").textContent = "复制祷告词"; }, 2000); };
+    var done = function(){ $("btn-copy").textContent = t("copied"); setTimeout(function(){ $("btn-copy").textContent = t("copy"); }, 2000); };
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(current.plain).then(done, function(){ fallbackCopy(); });
     } else { fallbackCopy(); }
@@ -468,7 +602,7 @@ if (typeof document !== "undefined") {
   function storeHist(h){ try { localStorage.setItem(KEY, JSON.stringify(h)); } catch(e){} }
   function saveHistory(cat, input, plain){
     var h = loadHist();
-    h.unshift({id:Date.now(), date:new Date().toLocaleString("zh-CN"), cat:cat,
+    h.unshift({id:Date.now(), date:new Date().toLocaleString(lang === "zh" ? "zh-CN" : "en-US"), cat:cat,
                prev:(input.length > 30 ? input.slice(0,30) + "…" : input), plain:plain});
     if(h.length > 20) h = h.slice(0, 20);
     storeHist(h); renderHistory();
@@ -479,14 +613,14 @@ if (typeof document !== "undefined") {
     list.innerHTML = "";
     if(!h.length){
       var p = document.createElement("p");
-      p.className = "hist-empty"; p.textContent = "还没有记录。写下第一篇祷告，它会出现在这里。";
+      p.className = "hist-empty"; p.textContent = t("histEmpty");
       list.appendChild(p); return;
     }
     h.forEach(function(item){
       var d = document.createElement("div");
       d.className = "hist-item";
       var del = document.createElement("button");
-      del.className = "del"; del.textContent = "删除"; del.title = "删除这条记录";
+      del.className = "del"; del.textContent = t("del"); del.title = t("delTitle");
       del.addEventListener("click", function(ev){
         ev.stopPropagation();
         storeHist(loadHist().filter(function(x){ return x.id !== item.id; }));
@@ -494,7 +628,7 @@ if (typeof document !== "undefined") {
       });
       d.appendChild(del);
       var m = document.createElement("div");
-      m.className = "meta"; m.textContent = item.date + " · " + item.cat;
+      m.className = "meta"; m.textContent = item.date + " · " + catLabel(item.cat);
       d.appendChild(m);
       var pv = document.createElement("div");
       pv.className = "prev"; pv.textContent = item.prev;
@@ -521,13 +655,17 @@ if (typeof document !== "undefined") {
       list.appendChild(d);
     });
   }
+  $("lang-toggle").addEventListener("click", function(){
+    lang = lang === "zh" ? "en" : "zh";
+    applyLang();
+  });
   $("btn-clear-history").addEventListener("click", function(){
     if(!loadHist().length) return;
-    if(confirm("确定要清空全部祷告记录吗？")){
+    if(confirm(t("confirmClear"))){
       storeHist([]); renderHistory();
     }
   });
-  renderHistory();
+  applyLang();
 })();
 }
 </script>
